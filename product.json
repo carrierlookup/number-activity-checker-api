@@ -1,0 +1,68 @@
+{
+  "name": "Instant Number Activity Check API",
+  "brand": "CarrierLookup",
+  "repository": "carrierlookup/number-activity-checker-api",
+  "description": "Check whether one number is active. You get activated true or false right away — the same result column as the bulk activity file.",
+  "official_site": "https://carrierlookup.online",
+  "canonical_docs": "https://carrierlookup.online/api-docs",
+  "base_url": "https://api.carrierlookup.online",
+  "auth": {
+    "type": "api_key",
+    "header": "X-API-Key",
+    "env": "CARRIERLOOKUP_API_KEY"
+  },
+  "endpoints": {
+    "single": {
+      "method": "POST",
+      "path": "/api/v1/check"
+    },
+    "batch": {
+      "method": "POST",
+      "path": "/api/v1/batch-check"
+    },
+    "bulk_submit": {
+      "method": "POST",
+      "path": "/api/v1/bulk-tasks"
+    },
+    "bulk_status": {
+      "method": "GET",
+      "path": "/api/v1/bulk-tasks/{id}"
+    },
+    "balance": {
+      "method": "GET",
+      "path": "/api/v1/balance"
+    }
+  },
+  "products": [
+    {
+      "code": "number_activity",
+      "name": "Instant Number Activity Check",
+      "mode": "sync",
+      "input": "phone",
+      "landing_page": "https://carrierlookup.online/products/number_activity",
+      "fields": [
+        "activated"
+      ]
+    },
+    {
+      "code": "number_activity_batch",
+      "name": "Number Activity",
+      "mode": "bulk",
+      "input": "phone",
+      "landing_page": "https://carrierlookup.online/products/number_activity_batch",
+      "fields": [
+        "identifier",
+        "activated"
+      ],
+      "bulk": {
+        "min_items": 1,
+        "max_items": 500000,
+        "min_billable": 500,
+        "country_required": true
+      }
+    }
+  ],
+  "pricing_url": "https://carrierlookup.online/pricing",
+  "license": "MIT",
+  "last_reviewed": "2026-11-30"
+}

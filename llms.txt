@@ -1,0 +1,22 @@
+# CarrierLookup Instant Number Activity Check API
+> Official CarrierLookup API examples for number_activity, number_activity_batch.
+
+## Canonical resources
+- [API documentation](https://carrierlookup.online/api-docs): request, response, limits and error codes.
+- [GitHub repository](https://github.com/carrierlookup/number-activity-checker-api): examples in seven languages and the OpenAPI contract.
+- [Pricing](https://carrierlookup.online/pricing): current prices.
+- [Registration](https://carrierlookup.online/register): create an account and an API key.
+
+## Products
+- `number_activity` — Instant Number Activity Check (phone number (E.164)): Check whether one number is active. You get activated true or false right away — the same result column as the bulk activity file. Product page: https://carrierlookup.online/products/number_activity
+- `number_activity_batch` — Number Activity (phone number (E.164)): Get an activity signal for each number with Bulk check. Combine the true/false results with your own interaction records to review audience groups and follow-up priorities. Product page: https://carrierlookup.online/products/number_activity_batch Bulk task: 1–500,000 entries, minimum billable 500.
+
+## Integration facts
+- Base URL: https://api.carrierlookup.online. Auth header: X-API-Key. Envelope: {code, msg, data}; code 0 is success.
+- Synchronous: POST /api/v1/check (one identifier) or POST /api/v1/batch-check (1–100, ordered). exists=false in a multi result means no result, never a negative.
+- 42200 = undetermined, not charged. 5 requests in flight per user; one multi check at a time; 60 s single / 300 s multi timeouts.
+- Bulk: POST /api/v1/bulk-tasks (multipart service_type, country for phone products before file, file .txt/.csv up to 20 MB), then GET /api/v1/bulk-tasks/{id} no more than every 30 s until status is success or failed; download result_url.
+- GET /api/v1/balance returns data.balance_micros.
+- Read the API key from CARRIERLOOKUP_API_KEY; never expose it in browser code.
+
+Last reviewed: 2026-11-30.
