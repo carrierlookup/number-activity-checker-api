@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
-  title: CarrierLookup Instant Number Activity Check API
-  version: '2026-11-30'
+  title: CarrierLookup Number Activity Check API
+  version: '2026-12-14'
   description: Official CarrierLookup contract for number_activity, number_activity_batch.
   contact:
     url: https://carrierlookup.online/api-docs
@@ -11,7 +11,7 @@ security:
 - apiKey: []
 x-products:
 - code: number_activity
-  name: Instant Number Activity Check
+  name: Number Activity Check
   mode: sync
   input: phone
   landing_page: https://carrierlookup.online/products/number_activity
@@ -21,7 +21,7 @@ x-products:
   name: Number Activity
   mode: bulk
   input: phone
-  landing_page: https://carrierlookup.online/products/number_activity_batch
+  landing_page: https://carrierlookup.online/products/number_activity
   fields:
   - identifier
   - activated

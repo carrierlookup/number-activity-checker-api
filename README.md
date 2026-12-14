@@ -1,6 +1,6 @@
-# Instant Number Activity Check API | CarrierLookup
+# Number Activity Check API | CarrierLookup
 
-Check whether one number is active. You get activated true or false right away — the same result column as the bulk activity file. This is the official CarrierLookup example repository for synchronous single and multi checks (up to 100 numbers per request) and asynchronous bulk file tasks, with runnable clients in seven languages.
+Check whether phone numbers are active. Each number returns activated true or false. This is the official CarrierLookup example repository for synchronous single and multi checks (up to 100 numbers per request) and asynchronous bulk file tasks, with runnable clients in seven languages.
 
 - **API documentation:** https://carrierlookup.online/api-docs
 - **API base URL:** `https://api.carrierlookup.online`
@@ -8,16 +8,18 @@ Check whether one number is active. You get activated true or false right away �
 - **Get an API key:** https://carrierlookup.online/register?utm_source=github&utm_medium=referral&utm_campaign=carrierlookup_number-activity-checker-api
 - **Pricing:** https://carrierlookup.online/pricing
 
+Here `activated` describes activity. The result provides no timestamp, frequency or observation window. Use [number validation](https://github.com/carrierlookup/phone-number-validation-api) for the separate validity signal.
+
 ## Products in this repository
 
 | Product | Code | How it runs | Input | Product page |
 |---|---|---|---|---|
-| Instant Number Activity Check | `number_activity` | Synchronous (single or multi) | phone number (E.164) | https://carrierlookup.online/products/number_activity |
-| Number Activity | `number_activity_batch` | Bulk file task | phone number (E.164) | https://carrierlookup.online/products/number_activity_batch |
+| Number Activity Check | `number_activity` | Synchronous (single or multi) | phone number (E.164) | https://carrierlookup.online/products/number_activity |
+| Number Activity | `number_activity_batch` | Bulk file task | phone number (E.164) | https://carrierlookup.online/products/number_activity |
 
-## Instant Number Activity Check (`number_activity`)
+## Number Activity Check (`number_activity`)
 
-Check whether one number is active. You get activated true or false right away — the same result column as the bulk activity file.
+Check whether phone numbers are active. Each number returns activated true or false.
 
 ### Single check — `POST /api/v1/check`
 
@@ -25,10 +27,10 @@ Check whether one number is active. You get activated true or false right away �
 curl -X POST "https://api.carrierlookup.online/api/v1/check" \
   -H "X-API-Key: sk_your_api_key" \
   -H "Content-Type: application/json" \
-  -d '{ "service_type": "number_activity", "identifier": "+12025550101" }'
+  -d '{ "service_type": "number_activity", "identifier": "+15125550173" }'
 ```
 
-**Result returned**
+**Active**
 
 ```json
 {
@@ -36,13 +38,13 @@ curl -X POST "https://api.carrierlookup.online/api/v1/check" \
   "msg": "ok",
   "data": {
     "service_type": "number_activity",
-    "identifier": "+12025550101",
+    "identifier": "+15125550173",
     "activated": true
   }
 }
 ```
 
-**No result**
+**Inactive**
 
 ```json
 {
@@ -50,7 +52,7 @@ curl -X POST "https://api.carrierlookup.online/api/v1/check" \
   "msg": "ok",
   "data": {
     "service_type": "number_activity",
-    "identifier": "+12025550102",
+    "identifier": "+15125550105",
     "activated": false
   }
 }
@@ -68,7 +70,7 @@ Send 1–100 numbers with one `service_type`. Results keep the input order and e
 curl -X POST "https://api.carrierlookup.online/api/v1/batch-check" \
   -H "X-API-Key: sk_your_api_key" \
   -H "Content-Type: application/json" \
-  -d '{ "service_type": "number_activity", "identifiers": ["+12025550101", "+12025550102", "12345"] }'
+  -d '{ "service_type": "number_activity", "identifiers": ["+15125550173", "+15125550105", "12345"] }'
 ```
 
 ```json
@@ -82,12 +84,12 @@ curl -X POST "https://api.carrierlookup.online/api/v1/batch-check" \
     "failed": 1,
     "results": [
       {
-        "identifier": "+12025550101",
+        "identifier": "+15125550173",
         "exists": true,
         "activated": true
       },
       {
-        "identifier": "+12025550102",
+        "identifier": "+15125550105",
         "exists": true,
         "activated": false
       },
@@ -188,7 +190,7 @@ curl "https://api.carrierlookup.online/api/v1/bulk-tasks/TASK_ID" \
 
 | Column | Example | Description |
 |---|---|---|
-| `identifier` | 12345678900 | The submitted number as plain digits with the country code, no plus sign or spaces (e.g. 12345678900), used to write the activity result back to a list, customer or lead record. It provides matching and traceability only; it does not include activity time, frequency or interaction details. |
+| `identifier` | 15125550173 | The submitted number as plain digits with the country code, no plus sign or spaces (e.g. 15125550173), used to write the activity result back to a list, customer or lead record. It provides matching and traceability only; it does not include activity time, frequency or interaction details. |
 | `activated` | true | The activity decision returned by this service: true is a match and false an explicit negative. No activity date, count or time window is provided. Interpret it alongside your own interaction records; it does not predict a response. |
 
 ## Limits, timeouts and errors
@@ -234,9 +236,9 @@ Every client reads the key from `CARRIERLOOKUP_API_KEY` and supports `MODE` = `s
 
 ## Frequently asked questions
 
-### Does `exists: false` mean the account does not exist?
+### How should I handle `exists: false` in a synchronous list?
 
-No. In a multi check it means that item produced no result. Only a determined answer such as `registered: false` is a negative.
+The item has no determined result. Only read `activated` when `exists` is true. Keep missing results separate from an explicit false value.
 
 ### What does the minimum billable count mean?
 
@@ -258,4 +260,4 @@ Process only identifiers you are authorized to check and follow applicable priva
 
 ---
 
-*Last reviewed: 2026-11-30 · Maintained by CarrierLookup.*
+*Last reviewed: 2026-12-14 · Maintained by CarrierLookup.*
